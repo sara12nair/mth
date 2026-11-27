@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Madras Trading House | Plot Sales Monitor & Team · Release 2611_18_1724 IST</title>
+    <title>Madras Trading House | Plot Sales Monitor & Team · Release 2611_27_1616 IST</title>
 
     <!-- PWA manifest + theme color: required for Chrome to offer "Install app" -->
     <link rel="manifest" href="./manifest.json">
@@ -959,6 +959,49 @@
 
 
 
+.mth-project-controls {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  gap:6px;
+  margin-left:auto;
+  min-width:0;
+  max-width:100%;
+}
+.mth-project-picker {
+  display:grid;
+  gap:3px;
+  flex:0 1 316px;
+  width:316px;
+  min-width:0;
+  max-width:100%;
+}
+.mth-project-picker label {
+  padding-inline:2px;
+  color:#713f12;
+  font-size:.78rem;
+  font-weight:700;
+}
+#projectSelect {
+  width:100%;
+  min-width:0;
+  min-height:40px;
+  padding:6px 9px;
+  border:2px solid #a16207;
+  border-radius:7px;
+  background:#fff2c2;
+  color:#422006;
+  font-family:inherit;
+  font-size:1rem;
+  font-weight:700;
+  cursor:pointer;
+}
+#projectSelect:hover { background:#ffebad; }
+#projectSelect:focus-visible {
+  outline:3px solid var(--primary);
+  outline-offset:2px;
+}
+
 /* Android forms and live cost-sheet preview: screen only, never PDF or desktop. */
 @media screen and (max-width:767px) {
   body { padding:6px; }
@@ -971,7 +1014,8 @@
   .tab-btn { flex:1 1 30%; min-height:42px; }
   .toolbar { flex-wrap:wrap; gap:7px; }
   .state-controls > div { flex-wrap:wrap; width:100%; min-width:0; }
-  #projectSelect { flex:1 1 100%; width:100%; }
+  .mth-project-picker { flex:1 1 100%; width:100%; }
+  #projectSelect { min-height:44px; }
   .state-controls > div .btn { flex:1 1 auto; }
   .form-grid, .team-form-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 8px; }
   .form-group, .team-form-group { min-width:0; }
@@ -1019,9 +1063,36 @@
 }
 
 
+@media screen {
+  #printableVacantReport #vacantMobileTable thead th:first-child { width:56px; }
+  #vacantReportTbody td { vertical-align:middle; }
+  .mth-vacant-serial {
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    white-space:nowrap;
+    vertical-align:middle;
+  }
+  #vacantReportTbody .mth-vacant-estimate-check {
+    flex:none;
+    width:16px;
+    height:16px;
+    min-height:0;
+    margin:0;
+    cursor:pointer;
+  }
+}
+
 /* MTH vacant report legibility refinement: preserves all data and A4 footer. */
 @media print {
   #printableVacantReport { font-size: 9pt !important; }
+  #printableVacantReport #vacantMobileTable th,
+  #printableVacantReport #vacantMobileTable td,
+  #printableVacantReport #vacantCompactAreaTable th,
+  #printableVacantReport #vacantCompactAreaTable td {
+    text-align:center !important;
+    vertical-align:middle;
+  }
   #printableVacantReport #vacantMobileTable { width:100% !important; table-layout:fixed !important; border-collapse:collapse; }
   #printableVacantReport #vacantMobileTable th { font-size:6.3pt !important; line-height:1.22 !important; padding:4px 2px !important; }
   #printableVacantReport #vacantMobileTable td { font-size:8pt !important; line-height:1.28 !important; padding:5px 3px !important; }
@@ -1179,11 +1250,11 @@
 
 <div class="container">
 
-    <div class="app-brand-strip no-print" title="Release 2611_18_1724 IST">
+    <div class="app-brand-strip no-print" title="Release 2611_27_1616 IST">
         <img src="./icon-192.png" alt="Madras Trading House logo">
         <div class="app-brand-copy">
-            <strong>Madras Trading House</strong><!-- Release 2611_18_1724 IST; preserve approved header layout -->
-            <span>Plot Sales Monitor &amp; Team · Release 2611_18_1724 IST</span>
+            <strong>Madras Trading House</strong><!-- Release 2611_27_1616 IST; preserve approved header layout -->
+            <span>Plot Sales Monitor &amp; Team · Release 2611_27_1616 IST</span>
         </div>
     </div>
 
@@ -1210,8 +1281,11 @@
                 <input type="file" id="portfolioStateFile" accept=".json" style="display: none;" onchange="loadPortfolioState(event)">
                 <span id="syncStatusBadge" style="font-size: 0.72rem; font-weight: 600; padding: 3px 8px; border-radius: 10px; background: var(--primary-light); white-space: nowrap;">☁️ Synced</span>
                 
-                <div style="margin-left: auto; display: flex; gap: 4px;">
-                    <select id="projectSelect" onchange="switchProject()" style="padding: 4px; border-radius: 4px; font-weight: 600; border: 1px solid var(--border-color);"></select>
+                <div class="mth-project-controls">
+                    <div class="mth-project-picker">
+                        <label for="projectSelect">Project name</label>
+                        <select id="projectSelect" onchange="switchProject()"></select>
+                    </div>
                     <button type="button" class="btn btn-outline" onclick="mthInfoOpen()">ℹ️ Project Info</button>
                     <button class="btn btn-outline" onclick="addNewProject()">➕ New</button>
                     <button class="btn btn-outline" onclick="cloneProject()">📋 Clone</button>
@@ -4367,7 +4441,7 @@ function updateVacantReport() {
 
             const tr = document.createElement("tr");
             tr.innerHTML = `
-                <td style="text-align: center; font-weight: 600;">${index + 1}</td>
+                <td style="text-align: center; font-weight: 600;"><span class="mth-vacant-serial">${index + 1}</span></td>
                 <td><strong>${plot.plotNo}</strong></td>
                 <td style="text-align: center;">${plot.facing}</td>
                 <td style="text-align: right;">${Number(plot.area || 0).toLocaleString('en-IN')} SFT</td>
@@ -4385,9 +4459,8 @@ function updateVacantReport() {
             checkbox.checked = mthEstimateSelected.has(String(plot.plotNo));
             checkbox.setAttribute('aria-label', 'Select plot ' + plot.plotNo + ' for estimate');
             checkbox.title = 'Select plot ' + plot.plotNo + ' for Estimate / Cost Sheet';
-            checkbox.style.cssText = 'width:18px;height:18px;min-height:0;margin:0 6px 0 0;vertical-align:middle;cursor:pointer';
             checkbox.onchange = () => mthSetEstimatePlot(String(plot.plotNo), checkbox.checked);
-            tr.cells[0].prepend(checkbox);
+            tr.cells[0].firstElementChild.prepend(checkbox);
             tbody.appendChild(tr);
         });
     }
